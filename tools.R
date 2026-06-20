@@ -12,10 +12,12 @@ run_command <- function(command) {
 }
 
 list_files <- function(path = ".") {
+  if (is.null(path) || path == "") path <- "."
   paste(list.files(path), collapse = "\n")
 }
 
 search_files <- function(pattern, path = ".") {
+  if (is.null(path) || path == "") path <- "."
   files <- list.files(safe_path(path), recursive = TRUE, full.names = TRUE)
   
   hits <- character()
@@ -41,6 +43,7 @@ edit_file <- function(path, old, new) {
 }
 
 safe_path <- function(path) {
+  if (is.null(path) || path == "") path <- "."
   root <- normalizePath(".", winslash = "/", mustWork = TRUE)
   full <- normalizePath(path, winslash = "/", mustWork = FALSE)
   within_root <- full == root || startsWith(full, paste0(root, "/"))

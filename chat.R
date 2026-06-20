@@ -65,5 +65,6 @@ chat$register_tool(tool(
 
 # Examples ====
 chat$chat("Find the function that parses dates and add a unit test for it.")
-chat$chat("")
+chat$chat("List all the files in this project and give me a one-line summary of 
+          what each one does.")
 
