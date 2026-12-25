@@ -20,3 +20,11 @@ local_project <- function(files = list(), .env = parent.frame()) {
   }
   load_tools()
 }
+
+# Tools plus agent assembly, in one fresh environment.
+load_agent <- function() {
+  env <- new.env(parent = globalenv())
+  sys.source(tools_path, envir = env)
+  sys.source(file.path(dirname(tools_path), "agent.R"), envir = env)
+  env
+}

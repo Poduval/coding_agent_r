@@ -58,6 +58,13 @@ describe("safe_path()", {
     expect_error(tools$safe_path("sub/.Rhistory"), "not allowed")
   })
 
+  it("blocks sensitive names regardless of case", {
+    tools <- local_project()
+    expect_error(tools$safe_path(".RENVIRON"), "not allowed")
+    expect_error(tools$safe_path(".Git/config"), "not allowed")
+    expect_error(tools$safe_path(".ENV"), "not allowed")
+  })
+
   it("does not block look-alike names", {
     tools <- local_project()
     expect_equal(tools$safe_path(".gitignore"), ".gitignore")

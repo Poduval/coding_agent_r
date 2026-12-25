@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <title>The agent loop</title>
+  <desc>You send a prompt to your R harness, which sends messages and tool definitions to an LLM. The LLM replies with tool requests; the harness checks guards, runs the tool and returns the result, repeating until the LLM answers.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker>
+  </defs>
+  <rect width="920" height="440" rx="18" fill="#ffffff"/>
+  <text x="460" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">An agent is an LLM running tools in a loop</text>
+
+  <!-- You -->
+  <rect x="20" y="170" width="110" height="80" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="75" y="205" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">You</text>
+  <text x="75" y="228" text-anchor="middle" font-size="12" fill="#475569">agent_ask()</text>
+  <line x1="130" y1="210" x2="188" y2="210" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="159" y="200" text-anchor="middle" font-size="12" fill="#475569">prompt</text>
+
+  <!-- Harness -->
+  <rect x="190" y="55" width="430" height="320" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="405" y="84" text-anchor="middle" font-size="16" font-weight="700" fill="#1d4ed8">Your R harness</text>
+  <text x="405" y="102" text-anchor="middle" font-size="12" fill="#1e40af">agent.R + tools.R, the part you write</text>
+
+  <rect x="215" y="120" width="380" height="62" rx="10" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="405" y="145" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">1. Context</text>
+  <text x="405" y="165" text-anchor="middle" font-size="12" fill="#334155">system prompt · project notes (AGENTS.md) · history</text>
+
+  <rect x="215" y="196" width="380" height="62" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+  <text x="405" y="221" text-anchor="middle" font-size="14" font-weight="700" fill="#9a3412">2. Guards</text>
+  <text x="405" y="241" text-anchor="middle" font-size="12" fill="#7c2d12">approval · call budget · safe_path · secret blocklist</text>
+
+  <rect x="215" y="272" width="380" height="82" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="2"/>
+  <text x="405" y="297" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">3. Tools (plain R functions)</text>
+  <text x="405" y="318" text-anchor="middle" font-size="12" fill="#134e4a">read · write · edit · list · glob · search</text>
+  <text x="405" y="336" text-anchor="middle" font-size="12" fill="#134e4a">git status/diff/log · run_command · ask_user</text>
+
+  <!-- LLM -->
+  <rect x="710" y="150" width="190" height="130" rx="16" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>
+  <text x="805" y="190" text-anchor="middle" font-size="20" font-weight="700" fill="#854d0e">LLM</text>
+  <text x="805" y="214" text-anchor="middle" font-size="12" fill="#713f12">Groq gpt-oss-120b</text>
+  <text x="805" y="232" text-anchor="middle" font-size="12" fill="#713f12">or any ellmer provider</text>
+  <text x="805" y="256" text-anchor="middle" font-size="11" fill="#a16207">never runs anything itself</text>
+
+  <!-- arrows harness <-> LLM -->
+  <line x1="620" y1="185" x2="708" y2="185" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="664" y="172" text-anchor="middle" font-size="11" fill="#475569">tool list</text>
+  <text x="664" y="160" text-anchor="middle" font-size="11" fill="#475569">messages +</text>
+  <line x1="708" y1="245" x2="622" y2="245" stroke="#0f766e" stroke-width="2.5" marker-end="url(#g)"/>
+  <text x="664" y="266" text-anchor="middle" font-size="11" fill="#0f766e">tool request</text>
+  <text x="664" y="280" text-anchor="middle" font-size="11" fill="#0f766e">or final answer</text>
+
+  <!-- loop caption -->
+  <path d="M 405 375 C 405 410, 805 410, 805 282" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#g)"/>
+  <text x="605" y="428" text-anchor="middle" font-size="13" font-weight="600" fill="#0f766e">tool result goes back to the LLM. Repeat until it answers without a tool.</text>
+</svg>

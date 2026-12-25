@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" width="920" height="400" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <title>The learning ladder: five levels from one tool to a full agent</title>
+  <rect width="920" height="400" rx="18" fill="#ffffff"/>
+  <text x="460" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">The learning ladder: one new idea per step</text>
+
+  <g font-weight="700" text-anchor="middle">
+    <rect x="20"  y="290" width="170" height="90"  rx="10" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+    <text x="105" y="318" font-size="26" fill="#1d4ed8">0</text>
+    <text x="105" y="342" font-size="14" fill="#1e3a8a">Hello, tool</text>
+    <text x="105" y="362" font-size="11" font-weight="400" fill="#1e40af">1 tool · the core trick</text>
+
+    <rect x="196" y="240" width="170" height="140" rx="10" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+    <text x="281" y="268" font-size="26" fill="#15803d">1</text>
+    <text x="281" y="292" font-size="14" fill="#14532d">Minimal agent</text>
+    <text x="281" y="312" font-size="11" font-weight="400" fill="#166534">read · write · run</text>
+    <text x="281" y="330" font-size="11" font-weight="400" fill="#b91c1c">no safety!</text>
+
+    <rect x="372" y="190" width="170" height="190" rx="10" fill="#fef9c3" stroke="#eab308" stroke-width="2"/>
+    <text x="457" y="218" font-size="26" fill="#a16207">2</text>
+    <text x="457" y="242" font-size="14" fill="#713f12">Six tools + fence</text>
+    <text x="457" y="262" font-size="11" font-weight="400" fill="#854d0e">edit · list · search</text>
+    <text x="457" y="280" font-size="11" font-weight="400" fill="#854d0e">safe_path()</text>
+
+    <rect x="548" y="140" width="170" height="240" rx="10" fill="#ffedd5" stroke="#f97316" stroke-width="2"/>
+    <text x="633" y="168" font-size="26" fill="#c2410c">3</text>
+    <text x="633" y="192" font-size="14" fill="#7c2d12">Human in the loop</text>
+    <text x="633" y="212" font-size="11" font-weight="400" fill="#9a3412">on_tool_request()</text>
+    <text x="633" y="230" font-size="11" font-weight="400" fill="#9a3412">approval + budget</text>
+
+    <rect x="724" y="90" width="176" height="290" rx="10" fill="#fae8ff" stroke="#c026d3" stroke-width="2"/>
+    <text x="812" y="118" font-size="26" fill="#a21caf">4</text>
+    <text x="812" y="142" font-size="14" fill="#701a75">The full agent</text>
+    <text x="812" y="162" font-size="11" font-weight="400" fill="#86198f">11 tools · git · glob</text>
+    <text x="812" y="180" font-size="11" font-weight="400" fill="#86198f">project context</text>
+    <text x="812" y="198" font-size="11" font-weight="400" fill="#86198f">timeouts · cost · tests</text>
+  </g>
+  <text x="105" y="70" font-size="12" fill="#475569" text-anchor="middle">examples/00</text>
+  <text x="281" y="70" font-size="12" fill="#475569" text-anchor="middle">examples/01</text>
+  <text x="457" y="70" font-size="12" fill="#475569" text-anchor="middle">examples/02</text>
+  <text x="633" y="70" font-size="12" fill="#475569" text-anchor="middle">examples/03</text>
+  <text x="812" y="70" font-size="12" fill="#475569" text-anchor="middle">chat.R</text>
+</svg>
