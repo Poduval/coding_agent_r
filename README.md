@@ -56,9 +56,9 @@ Defined in `tools.R` and registered in `chat.R`:
 | `edit_file` | Replace an exact span of text within a file |
 | `list_files` | List files in a directory |
 | `search_files` | Grep for a regex pattern across all files |
-| `run_command` | Run an arbitrary shell command and return output |
+| `run_command` | Run a shell command (after your approval); returns stdout + stderr, plus `[exit status: N]` on failure |
 
-All file operations are sandboxed to the project directory via `safe_path()`.
+The file tools are confined to the project directory via `safe_path()` (symlinks are resolved, and secrets such as `.Renviron` and `.git` are blocked and hidden from `list_files`/`search_files`). **`run_command` is not sandboxed**, so every command is shown to you and runs only if you type `y`. In a non-interactive session (e.g. `Rscript`) commands are refused.
 
 ## Model
 
@@ -76,3 +76,13 @@ See [Groq's model page](https://console.groq.com/docs/models) for available mode
 ## Reference
 
 This project was inspired by Hadley Wickham's post **[A coding agent is six functions in a trenchcoat](https://substack.com/home/post/p-202740029)** (*Tidy design principles*, June 19, 2026), which walks through building a minimal coding agent in R using `ellmer` — starting with just three tools (read, write, run command) and layering on list, search, and targeted edit to arrive at the same six-tool design used here.
+
+Tool output is capped at 20,000 characters (head and tail kept); change it with `options(coding_agent.max_chars = 50000)`. Commands are stopped after 120 seconds (`options(coding_agent.timeout = 300)` to change).
+
+## Tests
+
+```sh
+Rscript tests/run.R
+```
+
+Requires `testthat` and `withr`. Tests run against throwaway temp directories and never call the API.
